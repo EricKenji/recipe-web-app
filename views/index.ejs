@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <title>Recipe Web App</title>
+
+  </head>
+  <body>
+    <h1>Recipe Web App</h1>
+
+    <!-- Category Dropdown -->
+    <form id="categoryForm" method="GET" action="/category">
+        <label for="category">Pick a category:</label>
+        <select
+        id="category"
+        name="category"
+        onchange="document.getElementById('categoryForm').submit()"
+    >
+        <option value="Beef" <%= selectedCategory === "Beef" ? "selected" : "" %>>Beef</option>
+        <option value="Chicken" <%= selectedCategory === "Chicken" ? "selected" : "" %>>Chicken</option>
+        <option value="Lamb" <%= selectedCategory === "Lamb" ? "selected" : "" %>>Lamb</option>
+        <option value="Pork" <%= selectedCategory === "Pork" ? "selected" : "" %>>Pork</option>
+        <option value="Seafood" <%= selectedCategory === "Seafood" ? "selected" : "" %>>Seafood</option>
+        <option value="Goat" <%= selectedCategory === "Goat" ? "selected" : "" %>>Goat</option>
+        <option value="Dessert" <%= selectedCategory === "Dessert" ? "selected" : "" %>>Dessert</option>
+        <option value="Miscellaneous" <%= selectedCategory === "Miscellaneous" ? "selected" : "" %>>Miscellaneous</option>
+        <option value="Pasta" <%= selectedCategory === "Pasta" ? "selected" : "" %>>Pasta</option>
+        <option value="Side" <%= selectedCategory === "Side" ? "selected" : "" %>>Side</option>
+        <option value="Starter" <%= selectedCategory === "Starter" ? "selected" : "" %>>Starter</option>
+        <option value="Vegan" <%= selectedCategory === "Vegan" ? "selected" : "" %>>Vegan</option>
+        <option value="Vegetarian" <%= selectedCategory === "Vegetarian" ? "selected" : "" %>>Vegetarian</option>
+        <option value="Breakfast" <%= selectedCategory === "Breakfast" ? "selected" : "" %>>Breakfast</option>
+    </select>
+    <noscript><button type="submit">Go</button></noscript>
+    </form>
+
+    <% if (typeof error !== "undefined") { %>
+    <p class="error"><%= error %></p>
+    <% } else { %>
+    <!-- Recipe Title -->
+    <h2><%= recipe %></h2>
+    <% if (thumb) { %>
+    <img src="<%=  thumb %>" alt="<%= recipe %>" />
+    <% } %>
+    <p>
+      <strong>Category:</strong> <%= category %> | <strong>Area:</strong> <%=
+      area %>
+    </p>
+    <h3>Ingredients</h3>
+    <ul>
+      <% ingredients.forEach(ingredient => { %>
+      <li><%= ingredient %></li>
+      <% }) %>
+    </ul>
+    <h3>Instructions</h3>
+    <pre><%= instructions %></pre>
+    <% } %>
+  </body>
+</html>
